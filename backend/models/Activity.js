@@ -1,7 +1,10 @@
+const mongoose = require('mongoose');
+
 const ActivitySchema = new mongoose.Schema({
-    title: String,
-    description: String,
+    title: { type: String, required: true, trim: true },
+    description: { type: String, required: true },
     pointsValue: { type: Number, default: 1 },
-    category: String, // Ejemplo: 'Ecología', 'Taller'
-    imageUrl: String // Para la imagen del recuadro
-});
+    imageUrl: { type: String } 
+}, { timestamps: true });
+
+module.exports = mongoose.model('Activity', ActivitySchema); 
